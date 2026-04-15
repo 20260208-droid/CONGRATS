@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+
+    <!-- ✅ MOBILE SUPPORT -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>hi ❤️</title>
+
     <style>
         body {
             background: pink;
@@ -10,24 +15,27 @@
             font-family: Arial, sans-serif;
             color: white;
             overflow: hidden;
+            margin: 0;
+            padding: 20px;
         }
 
         h1 {
-            margin-top: 100px;
-            font-size: 50px;
+            margin-top: 60px;
+            font-size: 32px;
         }
 
         p {
-            font-size: 20px;
+            font-size: 18px;
         }
 
-        /* CLICKABLE BIG HEART */
+        /* MAIN HEART */
         .heart-main {
-            font-size: 80px;
+            font-size: 100px;
             animation: beat 1s infinite;
             cursor: pointer;
             position: relative;
             display: inline-block;
+            margin-top: 20px;
         }
 
         .heart-text {
@@ -35,8 +43,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 12px;
-            color: white;
+            font-size: 14px;
             font-weight: bold;
             pointer-events: none;
         }
@@ -47,13 +54,14 @@
             100% { transform: scale(1); }
         }
 
-        /* Falling hearts */
+        /* FALLING HEARTS */
         .falling-heart {
             position: fixed;
             top: -10px;
             cursor: pointer;
             user-select: none;
             animation: fall linear forwards;
+            padding: 15px; /* easier tap */
         }
 
         @keyframes fall {
@@ -61,21 +69,24 @@
             to { transform: translateY(110vh); }
         }
 
-        /* BIG CENTER MESSAGE */
+        /* POPUP MESSAGE */
         .popup {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
+            width: 85%;
+            max-width: 400px;
             background: rgba(255,255,255,0.3);
             color: white;
-            padding: 25px 50px;
+            padding: 20px;
             border-radius: 20px;
-            font-size: 32px;
+            font-size: 20px;
             display: none;
             pointer-events: none;
             text-shadow: 0 0 10px rgba(0,0,0,0.3);
             backdrop-filter: blur(5px);
+            word-wrap: break-word;
         }
 
         .popup.show {
@@ -91,12 +102,12 @@
 
     <div class="heart-main" onclick="playMusic()">
         ❤️
-        <div class="heart-text">CLICK ME!!!</div>
+        <div class="heart-text">TAP ME!</div>
     </div>
 
     <div id="popup" class="popup"></div>
 
-    <!-- Music -->
+    <!-- MUSIC -->
     <audio id="music" loop>
         <source src="libo.mp3" type="audio/mpeg">
     </audio>
@@ -104,26 +115,41 @@
     <script>
         function playMusic() {
             const music = document.getElementById("music");
-            music.play();
+
+            music.play().catch(() => {
+                alert("Tap again to play music ❤️");
+            });
         }
 
         const messages = [
             "I love you 💖",
-            "You're my favorite person 😘",
+            "You're my favorite person",
             "Congrats baby ❤️",
             "Good luck sa next journey mo 😊",
-            "My heart is yours 💕"
+            "HI, JUDY PARA SAYO TOH SALAMAT SA PAG STAY KAHIT NA PALAGI TAYONG NAG AAWAY, SANA PALAGI MO PARIN PILIING AYUSIN KAYSA TTAPUSIN"
         ];
 
-        function showMessage(text) {
+        // ✅ message index
+        let messageIndex = 0;
+
+        function showMessage() {
             const popup = document.getElementById("popup");
-            popup.innerText = text;
+
+            popup.innerText = messages[messageIndex];
             popup.classList.add("show");
 
-            // ⏳ LONGER DISPLAY TIME (6 seconds)
+            // move forward
+            messageIndex++;
+
+            // stop at last message (no repeat)
+            if (messageIndex >= messages.length) {
+                messageIndex = messages.length - 1;
+            }
+
+            // 10 minutes
             setTimeout(() => {
                 popup.classList.remove("show");
-            }, 6000);
+            }, 600000);
         }
 
         function createHeart() {
@@ -132,13 +158,12 @@
             heart.innerText = "❤️";
 
             heart.style.left = Math.random() * 100 + "vw";
-            heart.style.animationDuration = (Math.random() * 4 + 5) + "s";
-            heart.style.fontSize = (Math.random() * 25 + 20) + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 7) + "s";
+            heart.style.fontSize = (Math.random() * 40 + 60) + "px";
 
             heart.addEventListener("click", function(event) {
                 event.stopPropagation();
-                const randomMsg = messages[Math.floor(Math.random() * messages.length)];
-                showMessage(randomMsg);
+                showMessage(); // ✅ sequential messages
                 heart.remove();
             });
 
@@ -146,10 +171,10 @@
 
             setTimeout(() => {
                 heart.remove();
-            }, 9000);
+            }, 10000);
         }
 
-        setInterval(createHeart, 500);
+        setInterval(createHeart, 600);
     </script>
 
 </body>
